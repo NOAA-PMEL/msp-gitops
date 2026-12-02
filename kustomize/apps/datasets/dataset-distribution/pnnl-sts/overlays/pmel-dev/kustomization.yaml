@@ -5,9 +5,24 @@ namespace: pmel-dev-system
 
 resources:
   - ../../base
+  - pnnl-sts-start-secret-sealed.yaml
 
 # Generate the config map for the envFrom block in the Knative Service
 configMapGenerator:
   - name: pnnl-sts-config
     envs:
       - configmap.env
+
+# apiVersion: kustomize.config.k8s.io/v1beta1
+# kind: Kustomization
+
+# namespace: pmel-dev-system
+
+# resources:
+#   - ../../base
+
+# # Generate the config map for the envFrom block in the Knative Service
+# configMapGenerator:
+#   - name: pnnl-sts-config
+#     envs:
+#       - configmap.env
