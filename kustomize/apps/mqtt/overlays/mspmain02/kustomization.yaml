@@ -25,12 +25,13 @@ resources:
 # - mqtt-pv.yaml
 - mqtt-configmap.yaml
 
-patches:
-  # change configmap names to account for s/n suffix
-  - path: mqtt-deployment.yaml
-    target: 
-      kind: Deployment
-      name: mqtt
+######## uncomment for deployment
+# patches:
+#   # change configmap names to account for s/n suffix
+#   - path: mqtt-deployment.yaml
+#     target: 
+#       kind: Deployment
+#       name: mqtt
 
 # patchesStrategicMerge:
 #   - deployment.yaml
