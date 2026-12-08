@@ -6,7 +6,7 @@ metadata:
     app: filemanager
 spec:
   capacity:
-    storage: 50Gi
+    storage: 100Gi
   accessModes:
     - ReadWriteOnce
   # We use a custom storage class name to force the PVC to bind specifically to this PV
