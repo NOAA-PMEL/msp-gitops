@@ -19,8 +19,8 @@ configMapGenerator:
     - transmission_rate_hz=5.0
     - bridge_topic_out=envds/transport/compressed/cloud-to-edge
     - bridge_topic_in=envds/transport/compressed/edge-to-cloud
-    # Optional: set to "tscan/in" to route unpacked edge telemetry through tscan
-    # - unpack_topic_prefix=tscan/in
+    # Route unpacked edge telemetry through tscan
+    - unpack_topic_prefix=tscan/in
 
     # Use ">-" to fold these multiple lines into a single, clean comma-separated string
     - >-
