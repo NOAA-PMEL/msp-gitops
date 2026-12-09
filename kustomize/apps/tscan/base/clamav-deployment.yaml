@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tscan-clamav
+  labels:
+    app: tscan-clamav
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: tscan-clamav
+  template:
+    metadata:
+      labels:
+        app: tscan-clamav
+    spec:
+      containers:
+        - name: clamav
+          image: clamav/clamav:1.4
+          imagePullPolicy: "IfNotPresent"
+          ports:
+            - name: instream
+              containerPort: 3310
+          volumeMounts:
+            - name: clamav-db
+              mountPath: /var/lib/clamav
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "2Gi"
+            limits:
+              cpu: "1500m"
+              memory: "3Gi"
+      volumes:
+        - name: clamav-db
+          persistentVolumeClaim:
+            claimName: tscan-clamav-pvc
