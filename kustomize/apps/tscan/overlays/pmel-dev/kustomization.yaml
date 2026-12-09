@@ -17,6 +17,8 @@ configMapGenerator:
     - mqtt_shared_group=tscan
     - mqtt_input_topics=tscan/in/#
     - mqtt_output_topic=tscan/out
+    - mqtt_strip_prefix=tscan/in
+    - log_only=false
     - mqtt_input_qos=1
     - mqtt_output_qos=1
     - backend=clamd

@@ -46,6 +46,18 @@ spec:
                 configMapKeyRef:
                   name: tscan
                   key: mqtt_output_topic
+            - name: TSCAN_MQTT_STRIP_PREFIX
+              valueFrom:
+                configMapKeyRef:
+                  name: tscan
+                  key: mqtt_strip_prefix
+                  optional: true
+            - name: TSCAN_LOG_ONLY
+              valueFrom:
+                configMapKeyRef:
+                  name: tscan
+                  key: log_only
+                  optional: true
             - name: TSCAN_MQTT_INPUT_QOS
               valueFrom:
                 configMapKeyRef:
