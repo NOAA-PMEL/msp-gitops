@@ -15,7 +15,7 @@ spec:
         app: tscan
     spec:
       imagePullSecrets:
-      - name: ghcr-ro-secret
+        - name: ghcr-ro-secret
       containers:
         - name: tscan
           image: ghcr.io/noaa-pmel/tscan/tscan:0.1.0
@@ -31,6 +31,10 @@ spec:
                 configMapKeyRef:
                   name: tscan
                   key: mqtt_port
+            - name: TSCAN_MQTT_CLIENT_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
             - name: TSCAN_MQTT_SHARED_GROUP
               valueFrom:
                 configMapKeyRef:
