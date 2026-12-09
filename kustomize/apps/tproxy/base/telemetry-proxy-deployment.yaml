@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tproxy
+  labels:
+    app: tproxy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tproxy
+  template:
+    metadata:
+      labels:
+        app: tproxy
+    spec:
+      imagePullSecrets:
+      - name: ghcr-ro-secret
+      containers:
+        - name: tproxy
+          image: ghcr.io/noaa-pmel/tproxy/tproxy:0.1.0
+          imagePullPolicy: "IfNotPresent"
+          env:
+            - name: TPROXY_MQTT_BROKER
+              valueFrom:
+                configMapKeyRef:
+                  name: tproxy
+                  key: mqtt_broker
+            - name: TPROXY_MQTT_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: tproxy
+                  key: mqtt_port
+            - name: TPROXY_LOCAL_INTERCEPT_TOPICS
+              valueFrom:
+                configMapKeyRef:
+                  name: tproxy
+                  key: local_intercept_topics
+            - name: TPROXY_BRIDGE_TOPIC_OUT
+              valueFrom:
+                configMapKeyRef:
+                  name: tproxy
+                  key: bridge_topic_out
+            - name: TPROXY_BRIDGE_TOPIC_IN
+              valueFrom:
+                configMapKeyRef:
+                  name: tproxy
+                  key: bridge_topic_in
+            - name: TPROXY_UNPACK_TOPIC_PREFIX
+              valueFrom:
+                configMapKeyRef:
+                  name: tproxy
+                  key: unpack_topic_prefix
+                  optional: true
+            - name: TPROXY_LOG_LEVEL
+              valueFrom:
+                configMapKeyRef:
+                  name: tproxy
+                  key: log_level
+            - name: TPROXY_TRANSMISSION_RATE_HZ
+              valueFrom:
+                configMapKeyRef:
+                  name: tproxy
+                  key: transmission_rate_hz
+            # Injected securely from the SealedSecret
+            - name: TPROXY_AES_ENCRYPTION_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: tproxy-secret
+                  key: encryption_key
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              memory: "1Gi"
+              cpu: "500m"
+          ports:
+            - containerPort: 8081
