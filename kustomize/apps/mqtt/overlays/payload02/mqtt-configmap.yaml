@@ -35,7 +35,7 @@ data:
     # remote_clientid payload02_mspbase02_bridge_id
     # address 10.55.169.211:1883
     connection payload02_mspmain02_bridge
-    remote_clientid payload02_mspmain01_bridge_id
+    remote_clientid payload02_mspmain02_bridge_id
     address 10.55.169.102:1883
 
     # connection payload02_raz1_bridge
