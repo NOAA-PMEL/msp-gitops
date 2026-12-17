@@ -5,13 +5,13 @@ metadata:
   # namespace: msp
   labels:
     app: vaisala-wxt536
-    app-group: envds-sensor-mspmain01
+    app-group: envds-sensor-mspmain02
 data:
-  namespace_prefix: mspmain01
-  envds_env_id: mspmain01
+  namespace_prefix: mspmain02
+  envds_env_id: mspmain02
   sensor.conf: |
     serial_number: "925"
-    daq_id: mspmain01
+    daq_id: mspmain02
     interfaces:
       # default: serial
       default:

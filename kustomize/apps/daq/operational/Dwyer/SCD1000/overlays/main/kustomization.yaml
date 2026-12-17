@@ -3,18 +3,18 @@ kind: Kustomization
 metadata:
   name: dwyer-scd1000
 
-namespace: mspmain01-hardware
+namespace: mspmain02-hardware
 
 resources:
 - ../../base
 
-nameSuffix: "-mspmain01"
+nameSuffix: "-mspmain02"
 
 # Generate the ConfigMap dynamically so it gets a hash suffix
 configMapGenerator:
   - name: dwyer-scd1000-config
     literals:
-      - namespace_prefix=mspmain01
-      - envds_env_id=mspmain01
+      - namespace_prefix=mspmain02
+      - envds_env_id=mspmain02
     files:
       - operational.conf

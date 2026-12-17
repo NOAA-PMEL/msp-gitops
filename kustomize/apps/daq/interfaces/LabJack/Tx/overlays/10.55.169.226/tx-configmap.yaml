@@ -6,8 +6,8 @@ metadata:
   labels:
     app: labjack-tx
 data:
-  namespace_prefix: mspmain01
-  envds_env_id: mspmain01
+  namespace_prefix: mspmain02
+  envds_env_id: mspmain02
   interface.conf: |
     uid: ljtx226
     attributes:

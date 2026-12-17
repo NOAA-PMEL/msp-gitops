@@ -3,7 +3,7 @@ kind: Kustomization
 metadata:
   name: sanyodenki-sanace92rf
 
-namespace: mspmain01-hardware
+namespace: mspmain02-hardware
 
 resources:
 - ../../base
@@ -14,8 +14,8 @@ nameSuffix: "-inletflow"
 configMapGenerator:
   - name: sanyodenki-sanace92rf-config
     literals:
-      - namespace_prefix=mspmain01
-      - envds_env_id=mspmain01
+      - namespace_prefix=mspmain02
+      - envds_env_id=mspmain02
     files:
       - operational.conf
 

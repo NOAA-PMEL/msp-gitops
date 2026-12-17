@@ -3,7 +3,7 @@ kind: Kustomization
 metadata:
   name: vaisala-wxt536
 
-namespace: mspmain01-hardware
+namespace: mspmain02-hardware
 
 # Example configuration for the webserver
 # at https://github.com/monopole/hello

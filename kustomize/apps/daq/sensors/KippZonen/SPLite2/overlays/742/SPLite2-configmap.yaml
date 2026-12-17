@@ -5,15 +5,15 @@ metadata:
   # namespace: msp
   labels:
     app: kippzonen-splite2
-    app-group: envds-sensor-mspmain01
+    app-group: envds-sensor-mspmain02
 data:
-  namespace_prefix: mspmain01
-  envds_env_id: mspmain01
+  namespace_prefix: mspmain02
+  envds_env_id: mspmain02
   sensor.conf: |
     serial_number: "742"
-    daq_id: mspmain01
+    daq_id: mspmain02
     interfaces:
       default:
-        interface_env_id: mspmain01
+        interface_env_id: mspmain02
         interface_id: LabJack::Tx::ljtx226
         path: voltage_in-0

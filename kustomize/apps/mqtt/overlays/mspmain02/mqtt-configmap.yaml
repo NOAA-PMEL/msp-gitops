@@ -54,27 +54,27 @@ data:
 
     # ##### uncomment for deployment
 
-    # # TODO remove _test from connection and ID when ready for deployment
-    # connection msp01_aws-iot-core_bridge_test
-    # address iot.pmel-dev.oarcloud.noaa.gov:443
-    # remote_clientid msp01_aws-iot-core_bridge_test
-    # bridge_protocol_version mqttv50
-    # cleansession true
-    # start_type automatic
-    # notifications false
+    # TODO remove _test from connection and ID when ready for deployment
+    connection msp01_aws-iot-core_bridge_test
+    address iot.pmel-dev.oarcloud.noaa.gov:443
+    remote_clientid msp01_aws-iot-core_bridge_test
+    bridge_protocol_version mqttv50
+    cleansession true
+    start_type automatic
+    notifications false
 
-    # # Certificate-based authentication
-    # bridge_cafile /certs/rootCA.crt
-    # bridge_certfile /certs/cert.crt
-    # bridge_keyfile /certs/private.key
-    # # tls_version tlsv1.2
+    # Certificate-based authentication
+    bridge_cafile /certs/rootCA.crt
+    bridge_certfile /certs/cert.crt
+    bridge_keyfile /certs/private.key
+    # tls_version tlsv1.2
 
-    # # TLS ALPN
-    # bridge_alpn x-amzn-mqtt-ca
+    # TLS ALPN
+    bridge_alpn x-amzn-mqtt-ca
 
-    # # The ONLY topics traveling over Starlink
-    # topic envds/transport/compressed/edge-to-cloud out 0 "" ""
-    # topic envds/transport/compressed/cloud-to-edge in 0 "" ""
+    # The ONLY topics traveling over Starlink
+    topic envds/transport/compressed/edge-to-cloud out 0 "" ""
+    topic envds/transport/compressed/cloud-to-edge in 0 "" ""
 
     # # topic envds/+/sensor/+/data/update out 1 "" ""
     # # topic envds/+/controller/+/controller/data/update out 1 "" ""

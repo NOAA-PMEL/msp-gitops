@@ -5,17 +5,17 @@ metadata:
   # namespace: msp
   labels:
     app: vaisala-aqt560
-    app-group: envds-sensor-mspmain01
+    app-group: envds-sensor-mspmain02
 data:
-  namespace_prefix: mspmain01
-  envds_env_id: mspmain01
+  namespace_prefix: mspmain02
+  envds_env_id: mspmain02
   sensor.conf: |
     serial_number: "908"
-    daq_id: mspmain01
+    daq_id: mspmain02
     interfaces:
       # default: serial
       default:
-        interface_env_id: mspmain01-hardware # if omitted, defaults to envds_id of sensor
+        interface_env_id: mspmain02-hardware # if omitted, defaults to envds_id of sensor
         interface_id: USconverters::USCDR301::usc206
         path: port-1
       #   connection-properties:
