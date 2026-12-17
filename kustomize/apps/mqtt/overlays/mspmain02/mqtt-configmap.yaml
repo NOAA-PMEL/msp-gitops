@@ -55,9 +55,9 @@ data:
     # ##### uncomment for deployment
 
     # TODO remove _test from connection and ID when ready for deployment
-    connection msp01_aws-iot-core_bridge_test
+    connection msp01_aws-iot-core_bridge
     address iot.pmel-dev.oarcloud.noaa.gov:443
-    remote_clientid msp01_aws-iot-core_bridge_test
+    remote_clientid msp01_aws-iot-core_bridge
     bridge_protocol_version mqttv50
     cleansession true
     start_type automatic

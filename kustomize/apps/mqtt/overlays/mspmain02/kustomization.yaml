@@ -21,7 +21,7 @@ namespace: mspmain02-system
 
 resources:
 - ../../base
-# - mspmain02-server-iot-sealed.yaml # uncomment for deployment
+- mspmain02-server-iot-sealed.yaml # uncomment for deployment
 # - mqtt-pv.yaml
 - mqtt-configmap.yaml
 
