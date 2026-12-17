@@ -33,5 +33,5 @@ patches:
       kind: Deployment
       name: mqtt
 
-patchesStrategicMerge:
-  - deployment.yaml
+# patchesStrategicMerge:
+#   - deployment.yaml
