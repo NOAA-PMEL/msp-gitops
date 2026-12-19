@@ -1,0 +1,48 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: knative-serving-mspmain02
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+  annotations:
+    argocd.argoproj.io/sync-wave: "-10"
+spec:
+  project: msp
+  source:
+    repoURL: https://github.com/NOAA-PMEL/msp-gitops.git
+    targetRevision: HEAD
+    path: kustomize/apps/knative-serving/overlays/mspmain02
+  destination:
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true
+  syncOptions:
+      - ServerSideApply=true
+      - RespectIgnoreDifferences=true   
+  ignoreDifferences:
+    - group: serving.knative.dev
+      kind: Service
+      jsonPointers:
+        - /status
+        - /spec/traffic
+        - /metadata/annotations/serving.knative.dev~1creator
+        - /metadata/annotations/serving.knative.dev~1lastModifier
+  # ignoreDifferences:
+  #   - group: rbac.authorization.k8s.io
+  #     kind: ClusterRole
+  #     jsonPointers:
+  #       - /rules
+  #   - group: admissionregistration.k8s.io
+  #     kind: MutatingWebhookConfiguration
+  #     name: webhook.serving.knative.dev
+  #     jqPathExpressions:
+  #       - '.webhooks[].clientConfig.caBundle'
+  #   - group: admissionregistration.k8s.io
+  #     kind: ValidatingWebhookConfiguration
+  #     name: validation.webhook.serving.knative.dev
+  #     jqPathExpressions:
+  #       - '.webhooks[].clientConfig.caBundle'
+
